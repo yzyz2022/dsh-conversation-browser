@@ -1,0 +1,7 @@
+# dsh bundle layer: mount the dsh-conversation-browser plugin (dsh/index.js via the
+# package "./dsh" export). The launcher defaults to start-cdp.bat beside this
+# package; override it with config.launcher or DSH_CDP_LAUNCHER if needed.
+- insert:
+    - id: dsh-conversation-browser
+      name: 'dsh-conversation-browser'
+      config: {}

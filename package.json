@@ -1,0 +1,79 @@
+{
+  "name": "dsh-conversation-browser",
+  "version": "0.7.0",
+  "description": "Drive a Chrome/Edge over CDP from each DSH conversation: every conversation gets its own on-demand browser profile, debug port and marker tab, with batch actions, saved scripts, page JS, screenshots, pixel/DOM/JS assertions and conversation-scoped tabs. A per-conversation composer-toolbar button shows and starts that conversation's browser; there is no startup popup. Failed CDP tool calls are logged under the plugin's cdp-errors/ folder with the call, its result and the surrounding model steps, grouped into 24-hour incidents for AI analysis. 让每个 DSH 对话按需使用自己的独立调试浏览器，并把 CDP 报错记录成便于 AI 分析的事故文件。",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yzyz2022/dsh-conversation-browser.git"
+  },
+  "homepage": "https://github.com/yzyz2022/dsh-conversation-browser#readme",
+  "bugs": {
+    "url": "https://github.com/yzyz2022/dsh-conversation-browser/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "cdp",
+    "browser",
+    "browser-automation",
+    "chrome-devtools-protocol",
+    "conversation-isolation",
+    "screenshot",
+    "visual-testing",
+    "pixel-assertion",
+    "chrome",
+    "edge"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "test": "node test/run-tests.mjs"
+  },
+  "exports": {
+    ".": "./dsh/index.js",
+    "./dsh": "./dsh/index.js",
+    "./cdp": "./dsh/cdp.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dsh",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "README.zh.md",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "LICENSE",
+    "docs",
+    "cdp-errors/README.md",
+    "start-cdp.bat",
+    "dsh-cdp-open.mjs",
+    "dsh-cdp-flags.ps1",
+    "dsh-cdp-pick-port.ps1",
+    "dsh-cdp-stale.ps1",
+    "cdp-tabs.mjs"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  },
+  "author": "yuezhu <yuezhu-cc@foxmail.com>"
+}

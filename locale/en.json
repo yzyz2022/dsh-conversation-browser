@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DSH Conversation Browser",
+    "description": "Drive a local Chrome/Edge over CDP: each DSH conversation gets its own on-demand Chrome profile, debug port and marker page, with batch scripts, clicks, fills, screenshots and assertions, reusable script files and bounded output. Tabs are isolated per conversation. The composer-toolbar CDP button monitors and starts only the current conversation's browser; there is no startup popup. Failed CDP tool calls are logged under the plugin's cdp-errors/ folder with the call, its result and the surrounding model steps, grouped into 24-hour incidents for AI analysis."
+  }
+}
